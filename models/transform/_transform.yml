@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: pracownicy
+    description: "Dane pracownikow - 1 wiersz = 1 pracownik."
+    columns:
+      - name: pracownik_id
+        description: "Identyfikator pracownika (_id z MongoDB)."
+        data_tests:
+          - unique
+          - not_null
+
+  - name: umiejetnosci_pracownikow
+    description: "Umiejetnosci pracownikow - 1 wiersz = 1 pracownik x 1 umiejetnosc."
+    columns:
+      - name: pracownik_id
+        description: "Klucz obcy do pracownicy.pracownik_id."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('pracownicy')
+                field: pracownik_id
+      - name: umiejetnosc
+        data_tests:
+          - not_null
+      - name: lata_doswiadczenia
+        data_tests:
+          - not_null
